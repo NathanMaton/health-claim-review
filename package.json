@@ -1,0 +1,20 @@
+{
+  "name": "health-claim-review",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Offer page and PubMed claim checker for the expert-signed health claim review",
+  "scripts": {
+    "test": "node --test tests/*.test.mjs",
+    "start": "node server.mjs",
+    "check": "node checker/cli.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "@vercel/blob": "2.9.0"
+  },
+  "overrides": {
+    "zod": "4.6.7"
+  }
+}
