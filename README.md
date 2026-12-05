@@ -42,7 +42,7 @@ For each claim it searches PubMed (NCBI E-utilities), counts all results and sys
 
 Two modes:
 
-- **LLM mode** (default when `AI_GATEWAY_API_KEY` is set): a model on Vercel AI Gateway (`CHECKER_MODEL`, default `anthropic/claude-sonnet-4.5`) extracts claims, writes the PubMed query, reads the retrieved abstracts, rates each claim and rewrites it. It may cite only PMIDs that were actually retrieved. Any LLM failure falls back to rules for that step. AI Gateway needs a credit card on the Vercel team before keys can run models.
+- **LLM mode** (default when `AI_GATEWAY_API_KEY` is set): a model on Vercel AI Gateway (`CHECKER_MODEL`, default `openai/gpt-5`, which runs on the free tier; Claude models need prepaid AI Gateway credit) extracts claims, writes the PubMed query, reads the retrieved abstracts, rates each claim and rewrites it. It may cite only PMIDs that were actually retrieved. Any LLM failure falls back to rules for that step. AI Gateway needs a credit card on the Vercel team before keys can run any model.
 - **Rules mode** (`--mode rules`, or no key): keyword-based claim extraction, wording flags (“proven”, numbers, “first”, “accurate”, disease and prediction language), evidence thresholds and template rewrites. Good for a first pass; the expert should edit the rewrites.
 
 Optional: `NCBI_API_KEY` and `NCBI_EMAIL` raise PubMed rate limits. PDFs are not parsed; paste deck text into a file and use `--file`.

@@ -1,17 +1,18 @@
 // Optional LLM backend through Vercel AI Gateway's OpenAI-compatible API.
 const endpoint = 'https://ai-gateway.vercel.sh/v1/chat/completions';
 
-export function createLlm({ apiKey = process.env.AI_GATEWAY_API_KEY, model = process.env.CHECKER_MODEL || 'anthropic/claude-sonnet-4.5', fetchImpl = fetch } = {}) {
+export function createLlm({ apiKey = process.env.AI_GATEWAY_API_KEY, model = process.env.CHECKER_MODEL || 'openai/gpt-5', fetchImpl = fetch } = {}) {
   if (!apiKey) return null;
   async function json(system, user) {
     const response = await fetchImpl(endpoint, {
       method: 'POST',
       headers: { Authorization: `Bearer ${apiKey}`, 'Content-Type': 'application/json' },
-      body: JSON.stringify({ model, temperature: 0, max_tokens: 8000, messages: [{ role: 'system', content: system }, { role: 'user', content: user }] }),
+      body: JSON.stringify({ model, temperature: 0, max_tokens: 32000, messages: [{ role: 'system', content: system }, { role: 'user', content: user }] }),
     });
     const data = await response.json().catch(() => ({}));
     if (!response.ok) throw new Error(`AI Gateway error: ${data.error?.message ?? `HTTP ${response.status}`}`);
     const content = data.choices?.[0]?.message?.content ?? '';
+    if (!content.trim()) throw new Error(`AI Gateway returned no content (finish_reason: ${data.choices?.[0]?.finish_reason ?? 'unknown'})`);
     const match = content.match(/```(?:json)?\s*([\s\S]*?)```/) ?? [null, content];
     return JSON.parse(match[1].slice(match[1].search(/[[{]/)));
   }
