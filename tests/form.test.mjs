@@ -56,6 +56,14 @@ for (const statusCode of [400, 404, 429, 500]) {
   });
 }
 
+test('shows the server validation message for HTTP 400', async () => {
+  const page = browser(async () => ({ ok: false, status: 400, json: async () => ({ saved: false, error: 'Please enter a link to your website or deck.' }) }));
+  await page.submit();
+  assert.deepEqual(page.navigation, []);
+  assert.equal(page.button.disabled, false);
+  assert.equal(page.status.textContent, 'Please enter a link to your website or deck.');
+});
+
 test('network failures preserve a visible fallback and allow retry', async () => {
   let fail = true;
   const page = browser(async () => { if (fail) throw new TypeError('offline'); return { ok: true, json: async () => ({ saved: true }) }; });

@@ -14,12 +14,14 @@ if (form) {
         headers: { 'Content-Type': 'application/x-www-form-urlencoded', Accept: 'application/json' },
         body: new URLSearchParams(new FormData(form)).toString(),
       });
-      if (!response.ok) throw new Error('Request not saved');
-      const result = await response.json();
-      if (result.saved !== true) throw new Error('Request not saved');
-      window.location.assign('/thank-you.html');
-    } catch {
-      status.textContent = 'Your request could not be sent. Please try again, or email nathan@basalcapital.xyz.';
+      const result = await response.json().catch(() => ({}));
+      if (response.ok && result.saved === true) {
+        window.location.assign('/thank-you.html');
+        return;
+      }
+      throw { validation: response.status === 400 && typeof result.error === 'string' ? result.error : '' };
+    } catch (error) {
+      status.textContent = error?.validation || 'Your request could not be sent. Please try again, or email nathan@basalcapital.xyz.';
       button.disabled = false;
     }
   });
