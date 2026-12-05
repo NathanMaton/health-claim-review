@@ -47,4 +47,4 @@ Two modes:
 
 Optional: `NCBI_API_KEY` and `NCBI_EMAIL` raise PubMed rate limits. PDFs are not parsed; paste deck text into a file and use `--file`.
 
-`samples/lumen-memo.md` is a rules-mode sample run on lumen.me. It is an unreviewed draft, not a finding about that company.
+`samples/lumen-memo.md` (rules mode) and `samples/lumen-memo-ai.md` (AI mode, openai/gpt-5) are sample runs on lumen.me. They are unreviewed drafts, not findings about that company.
