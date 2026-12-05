@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Expert-signed health claim review | Health Claim Review</title>
+  <meta name="description" content="Every health claim on your site, checked against the research and signed by an expert. For health, wearable and sensor startups. $500 flat, delivered in 3 days.">
+  <meta property="og:title" content="Every health claim on your site, checked against the research and signed by an expert.">
+  <meta property="og:description" content="A cited review of every health claim, with safer wording for the ones the studies don't support, signed by a credentialed expert. $500 flat, delivered in 3 days.">
+  <meta property="og:type" content="website">
+  <meta name="theme-color" content="#14313d">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/form.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header wrap">
+    <a class="wordmark" href="/" aria-label="Health Claim Review home"><span class="brand-mark" aria-hidden="true">✓</span>Health Claim Review</a>
+    <nav aria-label="Main navigation"><a class="nav-link" href="#included">What you get</a><a class="nav-link" href="#how">How it works</a><a class="nav-cta" href="#request">Request a review</a></nav>
+  </header>
+
+  <main id="main">
+    <section class="hero wrap" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="eyebrow">Expert-signed health claim review</p>
+        <h1 id="hero-title">Every health claim on your site, checked against the research and signed by an expert.</h1>
+        <p class="hero-sub">For health, wearable and sensor startups. Send us your website, app copy or pitch deck. In 3 days you get a cited review of every health claim, with safer wording for the ones the studies don't support, signed by a credentialed expert in your field.</p>
+        <div class="hero-actions"><a class="button" href="#request">Request a review</a><p class="price-inline"><strong>$500 flat.</strong> Delivered in 3 days.</p></div>
+      </div>
+      <figure class="memo-preview" aria-label="Illustrative example of a claim review memo">
+        <div class="memo-head"><span>Claim review memo</span><span>Example</span></div>
+        <div class="memo-claim">
+          <p class="claim-text">“Our ring detects stress before you feel it.”</p>
+          <p class="rating rating-weak">Weak</p>
+          <p class="claim-note">HRV tracks acute stress in lab studies; no study shows detection before awareness.</p>
+          <p class="rewrite"><span>Safer wording</span>“Track changes in heart rate variability, a marker linked to stress.”</p>
+        </div>
+        <div class="memo-claim">
+          <p class="claim-text">“Resting heart rate measured overnight.”</p>
+          <p class="rating rating-supported">Supported</p>
+          <p class="claim-note">Validation studies against ECG, cited by PubMed ID.</p>
+        </div>
+        <div class="memo-sign"><span class="sign-line"></span>[Expert name, credential]</div>
+        <figcaption>Illustrative example. Your memo covers your own claims.</figcaption>
+      </figure>
+    </section>
+
+    <section class="included wrap section-space" id="included" aria-labelledby="included-title">
+      <p class="eyebrow">What you get</p>
+      <h2 id="included-title">A review you can show investors, partners and customers.</h2>
+      <ol class="features">
+        <li><span class="num">1</span><h3>Every claim, listed</h3><p>A list of every health claim we found.</p></li>
+        <li><span class="num">2</span><h3>A rating with the studies</h3><p>A rating per claim as supported, weak or unsupported, with the studies behind it.</p></li>
+        <li><span class="num">3</span><h3>Safer wording</h3><p>Rewritten wording for each weak or unsupported claim.</p></li>
+        <li><span class="num">4</span><h3>A signed letter</h3><p>A signed review letter from [Expert name, credential] to show investors, partners and customers.</p></li>
+      </ol>
+    </section>
+
+    <section class="how-band" id="how" aria-labelledby="how-title">
+      <div class="wrap section-space how">
+        <div><p class="eyebrow">How it works</p><h2 id="how-title">Three steps. Three days.</h2></div>
+        <ol class="steps">
+          <li><span>1</span><p>Send a link or file and tell us who your customers are.</p></li>
+          <li><span>2</span><p>We check each claim against published studies in PubMed.</p></li>
+          <li><span>3</span><p>Your expert reviewer edits the memo and signs it.</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="reviewers wrap section-space" aria-labelledby="reviewers-title">
+      <p class="eyebrow">Who reviews</p>
+      <h2 id="reviewers-title">Every review is signed by a PhD or MD matched to your area, such as sleep, cardiology, metabolism or sports medicine.</h2>
+    </section>
+
+    <section class="request-band" id="request" aria-labelledby="request-title">
+      <div class="wrap request-layout section-space">
+        <div class="offer">
+          <p class="eyebrow">Request a review</p>
+          <h2 id="request-title">Know which claims hold up before someone else checks.</h2>
+          <p class="price">$500 <span>flat</span></p>
+          <p class="offer-description">Delivered in 3 days.</p>
+          <p class="plan-note">This is an evidence review, not legal or FDA advice.</p>
+        </div>
+        <div class="form-card">
+          <h3>Tell us where your claims live.</h3>
+          <p>We’ll email you to confirm scope and timing before any payment.</p>
+          <form name="review-requests" method="POST" action="/api/request" id="review-form">
+            <p class="honeypot"><label>Leave this empty <input name="website" tabindex="-1" autocomplete="off"></label></p>
+            <label for="name">Your name</label><input id="name" name="name" type="text" autocomplete="name" placeholder="Alex Morgan" maxlength="120" required>
+            <label for="email">Work email</label><input id="email" name="email" type="email" autocomplete="email" placeholder="alex@yourstartup.com" maxlength="254" required>
+            <label for="link">Link to your site or deck</label><input id="link" name="link" type="text" inputmode="url" autocomplete="url" placeholder="yourstartup.com or a shared deck link" maxlength="500" required>
+            <label for="customers">Who are your customers? <span class="optional">Optional</span></label><textarea id="customers" name="customers" rows="3" maxlength="500" placeholder="e.g. endurance athletes, sleep clinics, employers"></textarea>
+            <button class="button" type="submit">Request a review</button>
+            <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
+            <p class="form-note">No payment now. Your details are only used to respond to this request. <a href="/privacy.html">Privacy</a></p>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <section class="faq wrap section-space" aria-labelledby="faq-title">
+      <p class="eyebrow">FAQ</p>
+      <h2 id="faq-title">Good questions.</h2>
+      <div class="faq-list">
+        <details><summary>Is this legal or FDA advice?</summary><p>No, it's an evidence review; talk to a regulatory lawyer about FDA or FTC filings.</p></details>
+        <details><summary>What if most claims hold up?</summary><p>You get a signed letter saying so, worth having before a raise or retail launch.</p></details>
+        <details><summary>Can you review a new claim later?</summary><p>Yes, $50 per additional claim.</p></details>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap site-footer"><a class="wordmark" href="/"><span class="brand-mark" aria-hidden="true">✓</span>Health Claim Review</a><p>Evidence reviews for health claims. Not legal or regulatory advice.</p><a href="mailto:nathan@basalcapital.xyz">Contact</a><a href="/privacy.html">Privacy</a></footer>
+</body>
+</html>

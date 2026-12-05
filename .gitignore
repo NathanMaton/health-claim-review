@@ -1,0 +1,7 @@
+node_modules/
+.netlify/
+.vercel/
+.env
+.env.*
+artifacts/
+*.zip
